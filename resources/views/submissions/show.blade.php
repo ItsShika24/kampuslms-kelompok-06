@@ -25,7 +25,7 @@
         </nav>
 
         {{-- Kartu Detail Pengumpulan --}}
-        <div class="bg-white rounded-lg border border-[#E4E1D8] border-t-4 border-t-[#16324F] p-6 sm:p-8 space-y-6">
+        <div class="bg-white rounded-lg border border-[#E4E1D8] p-6 sm:p-8 space-y-6">
 
             {{-- Header dan Status Nilai --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EFECE4] pb-6">
@@ -243,7 +243,7 @@
                     Umpan Balik dari Dosen Pengampu
                 </h2>
 
-                <div class="p-5 rounded-r-md bg-[#FAF9F6] border border-[#E4E1D8] border-l-4 border-l-[#16324F] text-[#181A1F] text-sm leading-relaxed whitespace-pre-line font-medium">
+                <div class="p-5 rounded-md bg-[#FAF9F6] border border-[#E4E1D8] text-[#181A1F] text-sm leading-relaxed whitespace-pre-line font-medium">
                     {{ $submission->grade->feedback }}
                 </div>
             </div>

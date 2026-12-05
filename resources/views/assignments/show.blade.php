@@ -37,7 +37,7 @@
             {{-- Kolom kiri: Detail Tugas --}}
             <div class="lg:col-span-2 space-y-6 min-w-0">
 
-                <div class="bg-white rounded-lg border border-[#E4E1D8] border-t-4 border-t-[#16324F] p-6 sm:p-8 space-y-5">
+                <div class="bg-white rounded-lg border border-[#E4E1D8] p-6 sm:p-8 space-y-5">
 
                     <div class="space-y-2">
                         <div class="flex items-center gap-2 flex-wrap">
@@ -135,7 +135,7 @@
                             <p class="font-editorial font-bold text-[#16324F] text-xl mt-0.5 tabular-nums">
                                 {{ number_format($assignment->max_score, 0) }} Poin
                             </p>
-                            <p class="text-[11px] text-[#6B7280]">Skor skala penuh</p>
+                            <p class="text-[11px] text-[#6B7280]">Skala nilai</p>
                         </div>
                     </div>
 

@@ -14,7 +14,7 @@
                     Notifikasi Perkuliahan
                 </h1>
                 <p class="text-xs sm:text-sm text-[#555C68] mt-1">
-                    Pemberitahuan tugas baru, publikasi nilai, dan aktivitas perkuliahan terintegrasi.
+                    Pemberitahuan tugas baru, pengumuman kelas, dan hasil penilaian.
                 </p>
             </div>
 
@@ -65,7 +65,7 @@
                     @if ($filter === 'unread')
                         Seluruh notifikasi telah Anda baca. Anda dapat meninjau riwayat notifikasi pada tab semua notifikasi.
                     @else
-                        Anda belum memiliki notifikasi perkuliahan. Notifikasi akan otomatis muncul ketika dosen mempublikasikan tugas, pengumuman, atau memberikan nilai.
+                        Belum ada pemberitahuan baru untuk akun Anda.
                     @endif
                 </p>
                 <div class="pt-2">
@@ -166,7 +166,6 @@
                                     <a href="{{ $url }}"
                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#EFECE4] hover:bg-[#E4E0D4] border border-[#DCD8CD] text-[#16324F] transition-colors whitespace-nowrap">
                                         <span>Buka</span>
-                                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                                     </a>
                                 @endif
 

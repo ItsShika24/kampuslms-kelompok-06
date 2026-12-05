@@ -113,7 +113,6 @@
                                 <a href="{{ route('mata-kuliah.show', $course) }}"
                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16324F] hover:bg-[#EFECE4] bg-white px-3 py-1.5 rounded-md border border-[#DCD8CD] transition-colors shrink-0 self-start sm:self-auto">
                                     <span>Buka Kelas</span>
-                                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                                 </a>
                             </div>
 
@@ -253,7 +252,6 @@
                                 <a href="{{ route('mata-kuliah.show', $course) }}"
                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16324F] hover:bg-[#EFECE4] bg-white px-3 py-1.5 rounded-md border border-[#DCD8CD] transition-colors shrink-0 self-start sm:self-auto">
                                     <span>Detail Kelas</span>
-                                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                                 </a>
                             </div>
 
@@ -304,7 +302,7 @@
 
                                                 {{-- Umpan Balik Dosen --}}
                                                 @if ($grade && !empty($grade->feedback))
-                                                    <div class="mt-2.5 p-3.5 rounded-r-md bg-[#FAF9F6] border border-[#E4E1D8] border-l-4 border-l-[#16324F] text-xs text-[#181A1F]">
+                                                    <div class="mt-2.5 p-3.5 rounded-md bg-[#FAF9F6] border border-[#E4E1D8] text-xs text-[#181A1F]">
                                                         <span class="font-bold flex items-center gap-1 text-[11px] text-[#16324F] mb-1">
                                                             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">rate_review</span>
                                                             Catatan Evaluasi Dosen:
@@ -334,7 +332,6 @@
                                                 <a href="{{ route('tugas.show', $assignment) }}"
                                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#EFECE4] hover:bg-[#E4E0D4] border border-[#DCD8CD] text-[#16324F] transition-colors">
                                                     <span>Lihat Tugas</span>
-                                                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                                                 </a>
                                             </div>
                                         </div>

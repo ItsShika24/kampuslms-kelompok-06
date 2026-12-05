@@ -21,11 +21,11 @@
                 </h1>
                 <p class="text-xs sm:text-sm text-[#555C68] mt-1">
                     @if ($role === 'mahasiswa')
-                        Pantau riwayat pengerjaan tugas, waktu kumpul, perolehan nilai, dan umpan balik dosen pengampu.
+                        Riwayat pengumpulan tugas, nilai, dan catatan dosen.
                     @elseif ($role === 'dosen')
-                        Periksa berkas tugas mahasiswa dari seluruh mata kuliah yang Anda ampu dan berikan nilai secara langsung.
+                        Periksa berkas tugas mahasiswa dan berikan nilai.
                     @else
-                        Seluruh rekaman pengumpulan tugas mahasiswa di sistem EduKampus.
+                        Daftar tugas yang telah dikumpulkan mahasiswa.
                     @endif
                 </p>
             </div>
