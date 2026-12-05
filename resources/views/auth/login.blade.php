@@ -32,26 +32,26 @@
         {{-- Framed Institutional Two-Column Sign-In Sheet --}}
         <div class="bg-white border border-[#DCD8CD] rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12">
 
-            {{-- Panel Kiri: Identitas Institusi & Konteks Portal --}}
+            {{-- Panel Kiri: Identitas Portal --}}
             <div class="md:col-span-5 bg-[#16324F] text-white p-8 flex flex-col justify-between space-y-8">
                 <div class="space-y-4">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">
                         <span class="w-9 h-9 rounded bg-white text-[#16324F] flex items-center justify-center font-editorial font-bold text-lg">E</span>
-                        <span class="font-editorial text-xl font-bold tracking-tight">EduKampus LMS</span>
+                        <span class="font-editorial text-xl font-bold tracking-tight">EduKampus</span>
                     </a>
 
                     <h1 class="font-editorial text-3xl font-bold leading-tight text-white pt-2">
-                        Portal Pembelajaran &amp; Administrasi Kuliah
+                        Portal Perkuliahan Daring
                     </h1>
 
                     <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                        Akses materi perkuliahan privat, pengumpulan tugas tervalidasi tenggat waktu, penilaian dosen, dan rekap nilai akademik.
+                        Masuk untuk mengakses materi kuliah, mengumpulkan tugas, membaca pengumuman kelas, dan melihat rekap nilai Anda.
                     </p>
                 </div>
 
                 <div class="border-t border-white/15 pt-5 text-xs text-slate-300 space-y-1.5">
-                    <p class="font-bold text-white">SI2514024 Pemrograman Web</p>
-                    <p>Semester Ganjil 2026/2027 &bull; Kelompok 06</p>
+                    <p class="font-bold text-white">Semester Ganjil 2026/2027</p>
+                    <p>Layanan Akademik Mahasiswa &amp; Dosen</p>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@
 
                 <div class="mb-6">
                     <h2 class="font-editorial text-2xl font-bold text-[#181A1F]">Masuk ke Akun Anda</h2>
-                    <p class="text-xs text-[#555C68] mt-1">Gunakan kredensial resmi untuk mengakses sistem pembelajaran.</p>
+                    <p class="text-xs text-[#555C68] mt-1">Gunakan email kampus dan kata sandi Anda untuk melanjutkan.</p>
                 </div>
 
                 {{-- Flash Messages --}}
@@ -160,47 +160,45 @@
                     </button>
                 </form>
 
-                {{-- Tombol Cepat Demo (Hanya tampil di lingkungan lokal/testing) --}}
-                @if (app()->environment(['local', 'testing']))
-                    <div class="mt-6 pt-5 border-t border-[#E4E1D8]">
-                        <p class="text-[11px] font-bold text-[#555C68] mb-2.5">
-                            Isi Cepat Akun Demo Lokal
-                        </p>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button
-                                type="button"
-                                @click="fillAccount('admin@kampuslms.test', 'password')"
-                                class="px-2.5 py-2 min-h-[44px] rounded-md bg-[#F7F6F2] hover:bg-[#EFECE4] border border-[#DCD8CD] text-[#181A1F] text-xs transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]"
-                            >
-                                <span class="block font-bold">Admin</span>
-                                <span class="text-[11px] text-[#555C68]">Sistem</span>
-                            </button>
-                            <button
-                                type="button"
-                                @click="fillAccount('dosen@kampuslms.test', 'password')"
-                                class="px-2.5 py-2 min-h-[44px] rounded-md bg-[#F7F6F2] hover:bg-[#EFECE4] border border-[#DCD8CD] text-[#181A1F] text-xs transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]"
-                            >
-                                <span class="block font-bold">Dosen</span>
-                                <span class="text-[11px] text-[#555C68]">Pengajar</span>
-                            </button>
-                            <button
-                                type="button"
-                                @click="fillAccount('mahasiswa@kampuslms.test', 'password')"
-                                class="px-2.5 py-2 min-h-[44px] rounded-md bg-[#F7F6F2] hover:bg-[#EFECE4] border border-[#DCD8CD] text-[#181A1F] text-xs transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]"
-                            >
-                                <span class="block font-bold">Mahasiswa</span>
-                                <span class="text-[11px] text-[#555C68]">Peserta</span>
-                            </button>
-                        </div>
+                {{-- Tombol Cepat Demo (Tersedia untuk simulasi setiap peran) --}}
+                <div class="mt-6 pt-5 border-t border-[#E4E1D8]">
+                    <p class="text-[11px] font-bold text-[#555C68] mb-2.5">
+                        Masuk Cepat Akun Demo
+                    </p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button
+                            type="button"
+                            @click="fillAccount('admin@kampuslms.test', 'password')"
+                            class="px-2.5 py-2 min-h-[44px] rounded-md bg-[#F7F6F2] hover:bg-[#EFECE4] border border-[#DCD8CD] text-[#181A1F] text-xs transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]"
+                        >
+                            <span class="block font-bold">Admin</span>
+                            <span class="text-[11px] text-[#555C68]">Kelola Sistem</span>
+                        </button>
+                        <button
+                            type="button"
+                            @click="fillAccount('dosen@kampuslms.test', 'password')"
+                            class="px-2.5 py-2 min-h-[44px] rounded-md bg-[#F7F6F2] hover:bg-[#EFECE4] border border-[#DCD8CD] text-[#181A1F] text-xs transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]"
+                        >
+                            <span class="block font-bold">Dosen</span>
+                            <span class="text-[11px] text-[#555C68]">Beri Nilai/Tugas</span>
+                        </button>
+                        <button
+                            type="button"
+                            @click="fillAccount('mahasiswa@kampuslms.test', 'password')"
+                            class="px-2.5 py-2 min-h-[44px] rounded-md bg-[#F7F6F2] hover:bg-[#EFECE4] border border-[#DCD8CD] text-[#181A1F] text-xs transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]"
+                        >
+                            <span class="block font-bold">Mahasiswa</span>
+                            <span class="text-[11px] text-[#555C68]">Kumpul/Cek Nilai</span>
+                        </button>
                     </div>
-                @endif
+                </div>
 
             </div>
         </div>
 
         {{-- Footer --}}
         <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-[#555C68] gap-2 px-1">
-            <p>&copy; {{ date('Y') }} EduKampus LMS &bull; Kelompok 06</p>
+            <p>&copy; {{ date('Y') }} EduKampus</p>
             <a href="{{ route('home') }}" class="text-[#16324F] font-semibold hover:underline inline-flex items-center gap-1 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]">
                 <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
                 <span>Kembali ke Beranda</span>
