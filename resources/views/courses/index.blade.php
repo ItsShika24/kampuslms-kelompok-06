@@ -14,7 +14,7 @@
                     Katalog &amp; Manajemen Mata Kuliah
                 </h1>
                 <p class="text-xs sm:text-sm text-[#555C68] mt-1">
-                    Eksplorasi silabus, jadwal kurikulum, materi ajar, dan tugas perkuliahan terdaftar.
+                    Daftar mata kuliah yang tersedia pada semester ini.
                 </p>
             </div>
 
@@ -34,7 +34,7 @@
         </header>
 
         {{-- Ringkasan Metrik Ledger --}}
-        <div class="bg-white rounded-lg border border-[#E4E1D8] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#EFECE4]">
+        <div class="bg-white rounded-lg border border-[#E4E1D8] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#EFECE4]">
             <div class="p-5">
                 <p class="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Total Mata Kuliah</p>
                 <p class="font-editorial text-3xl font-bold tabular-nums text-[#181A1F] mt-1">{{ $courses->total() }}</p>
@@ -45,12 +45,6 @@
                 <p class="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Total SKS (Halaman Ini)</p>
                 <p class="font-editorial text-3xl font-bold tabular-nums text-[#181A1F] mt-1">{{ $courses->sum('sks') }}</p>
                 <p class="text-xs text-[#555C68] mt-0.5">Dari {{ $courses->count() }} mata kuliah tampil</p>
-            </div>
-
-            <div class="p-5">
-                <p class="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Periode Akademik</p>
-                <p class="font-editorial text-3xl font-bold text-[#16324F] mt-1">Ganjil</p>
-                <p class="text-xs text-[#555C68] mt-0.5">Tahun Ajaran 2026/2027</p>
             </div>
         </div>
 
@@ -112,7 +106,7 @@
                         Daftar Mata Kuliah
                     </h2>
                     <p class="text-xs text-[#555C68] mt-0.5">
-                        Menampilkan data mata kuliah terdaftar (15 per halaman).
+                        Daftar mata kuliah terdaftar.
                     </p>
                 </div>
 

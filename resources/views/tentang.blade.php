@@ -4,9 +4,6 @@
 
         {{-- Header Tentang Layanan --}}
         <header class="border-b border-[#DCD8CD] pb-6 space-y-2">
-            <p class="text-xs font-bold text-[#9A5B13]">
-                Semester Ganjil 2026/2027 &bull; Portal Pembelajaran Daring
-            </p>
             <h1 class="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#181A1F]">
                 Tentang EduKampus
             </h1>

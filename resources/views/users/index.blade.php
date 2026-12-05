@@ -106,7 +106,7 @@
                         Daftar Pengguna
                     </h2>
                     <p class="text-xs text-[#555C68] mt-0.5">
-                        Menampilkan seluruh akun yang terdaftar dalam sistem (15 per halaman).
+                        Daftar akun pengguna EduKampus.
                     </p>
                 </div>
 

@@ -12,7 +12,7 @@
                 Kembali ke Katalog Mata Kuliah
             </a>
 
-            <header class="bg-white rounded-lg border border-[#E4E1D8] border-t-4 border-t-[#16324F] p-6 sm:p-8">
+            <header class="bg-white rounded-lg border border-[#E4E1D8] p-6 sm:p-8">
                 <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
                     <div class="space-y-3 max-w-3xl">
                         <div class="flex items-center gap-2.5 flex-wrap">

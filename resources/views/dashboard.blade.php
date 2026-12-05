@@ -24,11 +24,11 @@
 
                 <p class="text-[#555C68] text-sm max-w-3xl">
                     @if ($role === 'admin')
-                        Kelola data akun pengguna, mata kuliah, pendaftaran peserta kelas, dan pantauan pengumpulan tugas.
+                        Kelola akun pengguna, mata kuliah, peserta kelas, dan pengumpulan tugas.
                     @elseif ($role === 'dosen')
-                        Kelola mata kuliah yang Anda ampu, publikasikan materi ajar, buat tugas baru, dan nilai pengumpulan mahasiswa.
+                        Kelola kelas yang Anda ampu, bagikan materi, buat tugas, dan nilai pengumpulan mahasiswa.
                     @else
-                        Akses materi perkuliahan, pantau tenggat waktu tugas, kirim berkas jawaban, dan periksa perolehan nilai.
+                        Akses materi kuliah, kumpulkan tugas tepat waktu, dan lihat perolehan nilai Anda.
                     @endif
                 </p>
             </div>
@@ -38,7 +38,7 @@
              RINGKASAN ANGKA AKADEMIK (Satu Panel Ledger Terpadu)
              ============================================================ --}}
         <section aria-label="Ringkasan Akademik" class="bg-white rounded-lg border border-[#E4E1D8] overflow-hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-2 @if($role==='admin') lg:grid-cols-5 @else lg:grid-cols-4 @endif divide-y sm:divide-y-0 sm:divide-x divide-[#E4E1D8]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 @if($role==='admin') lg:grid-cols-4 @else lg:grid-cols-3 @endif divide-y sm:divide-y-0 sm:divide-x divide-[#E4E1D8]">
 
                 <div class="p-5">
                     <p class="text-xs font-bold text-[#555C68]">Mata Kuliah</p>
@@ -49,12 +49,6 @@
                         @else total di sistem
                         @endif
                     </p>
-                </div>
-
-                <div class="p-5">
-                    <p class="text-xs font-bold text-[#555C68]">Periode Berjalan</p>
-                    <p class="font-editorial text-3xl font-bold text-[#16324F] mt-1">Ganjil</p>
-                    <p class="text-xs text-[#7A818E] mt-1">Tahun Ajaran 2026/2027</p>
                 </div>
 
                 <div class="p-5">
@@ -268,12 +262,11 @@
                 <div class="px-6 py-4 border-b border-[#E4E1D8] flex items-center justify-between bg-[#FAF9F6]">
                     <div>
                         <h2 class="font-editorial text-xl font-bold text-[#181A1F]">Pengumpulan Mahasiswa Terbaru</h2>
-                        <p class="text-xs text-[#555C68] mt-0.5">Pantauan seluruh pengumpulan tugas mahasiswa di sistem EduKampus.</p>
+                        <p class="text-xs text-[#555C68] mt-0.5">Tugas terbaru yang dikumpulkan mahasiswa.</p>
                     </div>
                     <a href="{{ route('submissions.index') }}"
                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-white hover:bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] font-bold text-xs transition-colors">
                         <span>Lihat Semua</span>
-                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                     </a>
                 </div>
 
@@ -418,7 +411,6 @@
                     <a href="{{ route('submissions.index') }}"
                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-white hover:bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] font-bold text-xs transition-colors">
                         <span>Semua Pengumpulan</span>
-                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                     </a>
                 </div>
 
@@ -491,7 +483,6 @@
                     <a href="{{ route('mata-kuliah.index') }}"
                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-white hover:bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] font-bold text-xs transition-colors self-start sm:self-auto">
                         <span>Katalog Mata Kuliah</span>
-                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                     </a>
                 </div>
 
@@ -555,12 +546,11 @@
                 <div class="px-6 py-4 border-b border-[#E4E1D8] flex items-center justify-between bg-[#FAF9F6]">
                     <div>
                         <h2 class="font-editorial text-xl font-bold text-[#181A1F]">Riwayat Pengumpulan &amp; Nilai Saya</h2>
-                        <p class="text-xs text-[#555C68] mt-0.5">Pantau status pengerjaan, nilai perolehan, dan umpan balik dari dosen.</p>
+                        <p class="text-xs text-[#555C68] mt-0.5">Daftar tugas yang telah Anda kumpulkan.</p>
                     </div>
                     <a href="{{ route('submissions.index') }}"
                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-white hover:bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] font-bold text-xs transition-colors">
                         <span>Semua Nilai</span>
-                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
                     </a>
                 </div>
 
