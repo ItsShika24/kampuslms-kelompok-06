@@ -6,6 +6,45 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-heading: 'Crimson Pro', Georgia, Cambria, 'Times New Roman', serif;
+    --color-paper: #F7F6F2;
+    --color-paper-muted: #EFECE4;
+    --color-ink: #181A1F;
+    --color-ink-muted: #555C68;
+    --color-rule: #E4E1D8;
+    --color-navy: #16324F;
+    --color-navy-hover: #0E2338;
+    --color-ochre: #9A5B13;
+}
+
+@layer base {
+    html {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-editorial {
+        font-family: var(--font-heading);
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

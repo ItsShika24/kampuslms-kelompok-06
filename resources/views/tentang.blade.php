@@ -2,85 +2,110 @@
 
     <div class="space-y-8">
 
-        {{-- Hero Header --}}
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-900 border border-indigo-800/40 p-6 sm:p-10 text-white shadow-lg">
-            <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+        {{-- Header Editorial Tentang Sistem --}}
+        <header class="border-b border-[#DCD8CD] pb-6 space-y-2">
+            <p class="text-xs font-bold text-[#9A5B13]">
+                SI2514024 Pemrograman Web &bull; Semester Ganjil 2026/2027
+            </p>
+            <h1 class="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#181A1F]">
+                Tentang EduKampus LMS
+            </h1>
+            <p class="text-[#555C68] text-sm sm:text-base leading-relaxed max-w-3xl">
+                Sistem Manajemen Pembelajaran Kampus berbasis Laravel 12 yang mengutamakan pemisahan otorisasi multi-peran, keamanan berkas privat, antrean notifikasi asinkron, dan integrasi RESTful API v1.
+            </p>
+        </header>
 
-            <div class="relative z-10 max-w-2xl space-y-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-                    <span class="material-symbols-outlined text-[15px]">info</span>
-                    Tentang Sistem &amp; Tim Pengembang
-                </span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                    EduKampus LMS
-                </h1>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Learning Management System modern, aman, dan terintegrasi untuk mendukung aktivitas pembelajaran daring perguruan tinggi. Dikembangkan untuk memenuhi tugas mata kuliah Praktikum Pemrograman Web — Semester 5.
-                </p>
-            </div>
-        </div>
-
-        {{-- Tim Pengembang (Kelompok 06) --}}
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-5">
+        {{-- Direktori Tim Pengembang (Kelompok 06) --}}
+        <section class="bg-white rounded-lg border border-[#E4E1D8] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#E4E1D8] bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-indigo-600">groups</span>
+                    <h2 class="font-editorial text-xl font-bold text-[#181A1F]">
                         Tim Pengembang &bull; Kelompok 06
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">
-                        Anggota pengembang proyek EduKampus LMS
+                    <p class="text-xs text-[#555C68] mt-0.5">
+                        Pembagian tanggung jawab arsitektur dan modul pada Proyek EduKampus LMS
                     </p>
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                    4 Anggota
+                <span class="text-xs font-bold text-[#16324F] bg-[#EFECE4] px-3 py-1 rounded border border-[#DCD8CD] self-start sm:self-auto">
+                    4 Anggota Aktif
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                {{-- Member 1: Raihandy Wijaya --}}
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-indigo-300 hover:bg-indigo-50/20 transition-all flex items-center gap-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                        RW
+            <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#E4E1D8]">
+                <div class="divide-y divide-[#E4E1D8]">
+                    {{-- Member 1: Raihandy Wijaya --}}
+                    <div class="p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded bg-[#16324F] text-white flex items-center justify-center font-editorial font-bold text-sm shrink-0">
+                            RW
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-editorial text-lg font-bold text-[#181A1F]">Raihandy Wijaya</h3>
+                                <span class="font-mono text-xs text-[#555C68]">10241064</span>
+                            </div>
+                            <p class="text-xs font-bold text-[#9A5B13] mt-0.5">Fullstack &amp; REST API Lead</p>
+                            <p class="text-xs text-[#555C68] mt-1.5 leading-relaxed">
+                                Implementasi RESTful API Sanctum v1, audit keamanan produksi, uji integrasi end-to-end, dan pemformatan akhir kode.
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-bold text-slate-900 text-base truncate">Raihandy Wijaya</h3>
+
+                    {{-- Member 3: Oktavia Nur Rahmadani --}}
+                    <div class="p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] flex items-center justify-center font-editorial font-bold text-sm shrink-0">
+                            OR
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-editorial text-lg font-bold text-[#181A1F]">Oktavia Nur Rahmadani</h3>
+                                <span class="font-mono text-xs text-[#555C68]">10241060</span>
+                            </div>
+                            <p class="text-xs font-bold text-[#16324F] mt-0.5">Frontend &amp; QA Lead</p>
+                            <p class="text-xs text-[#555C68] mt-1.5 leading-relaxed">
+                                Antarmuka responsif Blade, validasi Form Request, skrip otomasi deployment, serta pengujian mobile QA.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                {{-- Member 2: Tika Mila Wahyuni --}}
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-rose-300 hover:bg-rose-50/20 transition-all flex items-center gap-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                        TW
+                <div class="divide-y divide-[#E4E1D8]">
+                    {{-- Member 2: Tika Mila Wahyuni --}}
+                    <div class="p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] flex items-center justify-center font-editorial font-bold text-sm shrink-0">
+                            TW
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-editorial text-lg font-bold text-[#181A1F]">Tika Mila Wahyuni</h3>
+                                <span class="font-mono text-xs text-[#555C68]">10241070</span>
+                            </div>
+                            <p class="text-xs font-bold text-[#16324F] mt-0.5">Backend &amp; Security Lead</p>
+                            <p class="text-xs text-[#555C68] mt-1.5 leading-relaxed">
+                                Perancangan 6 Laravel Policy, mitigasi IDOR, konfigurasi Dockerfile produksi, dan pipeline CI/CD GitHub Actions.
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-bold text-slate-900 text-base truncate">Tika Mila Wahyuni</h3>
+
+                    {{-- Member 4: Shabrina Putri Az-Zahra --}}
+                    <div class="p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] flex items-center justify-center font-editorial font-bold text-sm shrink-0">
+                            SA
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-editorial text-lg font-bold text-[#181A1F]">Shabrina Putri Az-Zahra</h3>
+                                <span class="font-mono text-xs text-[#555C68]">10241066</span>
+                            </div>
+                            <p class="text-xs font-bold text-[#16324F] mt-0.5">Database &amp; Async Lead</p>
+                            <p class="text-xs text-[#555C68] mt-1.5 leading-relaxed">
+                                Skema migrasi &amp; indeks B-Tree, worker Supervisor queue notifikasi, optimisasi kueri, dan penanganan error.
+                            </p>
+                        </div>
                     </div>
                 </div>
-
-                {{-- Member 3: Oktavia Nur Rahmadani --}}
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/20 transition-all flex items-center gap-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                        OR
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-bold text-slate-900 text-base truncate">Oktavia Nur Rahmadani</h3>
-                    </div>
-                </div>
-
-                {{-- Member 4: Shabrina Putri Az-Zahra --}}
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-amber-300 hover:bg-amber-50/20 transition-all flex items-center gap-4 group">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                        SA
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-bold text-slate-900 text-base truncate">Shabrina Putri Az-Zahra</h3>
-                    </div>
-                </div>
-
             </div>
-        </div>
+        </section>
+
     </div>
 
 </x-layout>
