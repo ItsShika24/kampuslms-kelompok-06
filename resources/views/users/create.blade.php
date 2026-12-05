@@ -1,167 +1,173 @@
 <x-layout title="Tambah Pengguna">
 
-    {{-- Header halaman untuk form tambah pengguna. --}}
-    <div class="mb-8">
-        <p class="text-sm font-semibold text-indigo-600 mb-2">
-            ADMINISTRASI / PENGGUNA
-        </p>
+    <div class="max-w-3xl space-y-6">
 
-        <h2 class="text-3xl font-bold tracking-tight text-slate-900">
-            Tambah Pengguna
-        </h2>
+        {{-- Header halaman untuk form tambah pengguna. --}}
+        <header class="border-b border-[#DCD8CD] pb-5">
+            <nav class="flex items-center gap-1.5 text-xs text-[#6B7280] font-semibold uppercase tracking-wider mb-2">
+                <a href="{{ route('pengguna.index') }}" class="hover:text-[#16324F] transition-colors">Administrasi / Pengguna</a>
+                <span>/</span>
+                <span class="text-[#16324F]">Tambah</span>
+            </nav>
 
-        <p class="text-sm text-slate-500 mt-2">
-            Tambahkan pengguna baru ke dalam sistem.
-        </p>
-    </div>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-[#181A1F]">
+                Tambah Pengguna
+            </h1>
 
-    {{-- Form digunakan untuk memasukkan data pengguna baru. --}}
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <p class="text-xs sm:text-sm text-[#555C68] mt-1">
+                Tambahkan pengguna baru ke dalam sistem.
+            </p>
+        </header>
 
-        <form action="{{ route('pengguna.store') }}" method="POST" novalidate>
+        {{-- Form digunakan untuk memasukkan data pengguna baru. --}}
+        <div class="bg-white rounded-lg border border-[#E4E1D8] p-6 sm:p-8">
 
-            @csrf
+            <form action="{{ route('pengguna.store') }}" method="POST" novalidate class="space-y-5">
 
-            {{-- Input nama pengguna. --}}
-            <div class="mb-5">
-                <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">
-                    Nama
-                </label>
+                @csrf
 
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ old('name') }}"
-                    class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    placeholder="Masukkan nama pengguna"
-                >
+                {{-- Input nama pengguna. --}}
+                <div>
+                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-[#555C68] mb-2">
+                        Nama
+                    </label>
 
-                @error('name')
-                    <p class="text-sm text-red-600 mt-1">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ old('name') }}"
+                        class="w-full rounded-md border border-[#DCD8CD] bg-[#F7F6F2] focus:bg-white px-4 py-2.5 text-sm text-[#181A1F] focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F] focus:outline-none"
+                        placeholder="Masukkan nama pengguna"
+                    >
 
-            {{-- Input email pengguna. --}}
-            <div class="mb-5">
-                <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
-                    Email
-                </label>
+                    @error('name')
+                        <p class="text-xs font-semibold text-[#991B1B] mt-1.5">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
 
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    placeholder="Contoh: pengguna@kampuslms.test"
-                >
+                {{-- Input email pengguna. --}}
+                <div>
+                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-[#555C68] mb-2">
+                        Email
+                    </label>
 
-                @error('email')
-                    <p class="text-sm text-red-600 mt-1">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        class="w-full rounded-md border border-[#DCD8CD] bg-[#F7F6F2] focus:bg-white px-4 py-2.5 text-sm text-[#181A1F] focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F] focus:outline-none"
+                        placeholder="Contoh: pengguna@kampuslms.test"
+                    >
 
-            {{-- Input NIM/NIP pengguna. --}}
-            <div class="mb-5">
-                <label for="nim_nip" class="block text-sm font-semibold text-slate-700 mb-2">
-                    NIM/NIP
-                </label>
+                    @error('email')
+                        <p class="text-xs font-semibold text-[#991B1B] mt-1.5">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
 
-                <input
-                    type="text"
-                    id="nim_nip"
-                    name="nim_nip"
-                    value="{{ old('nim_nip') }}"
-                    class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    placeholder="Masukkan NIM atau NIP"
-                >
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {{-- Input NIM/NIP pengguna. --}}
+                    <div>
+                        <label for="nim_nip" class="block text-xs font-bold uppercase tracking-wider text-[#555C68] mb-2">
+                            NIM/NIP
+                        </label>
 
-                @error('nim_nip')
-                    <p class="text-sm text-red-600 mt-1">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
+                        <input
+                            type="text"
+                            id="nim_nip"
+                            name="nim_nip"
+                            value="{{ old('nim_nip') }}"
+                            class="w-full rounded-md border border-[#DCD8CD] bg-[#F7F6F2] focus:bg-white px-4 py-2.5 text-sm font-mono text-[#181A1F] focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F] focus:outline-none"
+                            placeholder="Masukkan NIM atau NIP"
+                        >
 
-            {{-- Pilihan role pengguna. --}}
-            <div class="mb-5">
-                <label for="role" class="block text-sm font-semibold text-slate-700 mb-2">
-                    Role
-                </label>
+                        @error('nim_nip')
+                            <p class="text-xs font-semibold text-[#991B1B] mt-1.5">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
 
-                <select
-                    id="role"
-                    name="role"
-                    class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
-                >
-                    <option value="">-- Pilih Role --</option>
+                    {{-- Pilihan role pengguna. --}}
+                    <div>
+                        <label for="role" class="block text-xs font-bold uppercase tracking-wider text-[#555C68] mb-2">
+                            Role
+                        </label>
 
-                    <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>
-                        Admin
-                    </option>
+                        <select
+                            id="role"
+                            name="role"
+                            class="w-full rounded-md border border-[#DCD8CD] bg-[#F7F6F2] focus:bg-white px-4 py-2.5 text-sm text-[#181A1F] focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F] focus:outline-none"
+                        >
+                            <option value="">-- Pilih Role --</option>
 
-                    <option value="dosen" {{ old('role') == 'dosen' ? 'selected' : '' }}>
-                        Dosen
-                    </option>
+                            <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>
+                                Admin
+                            </option>
 
-                    <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>
-                        Mahasiswa
-                    </option>
-                </select>
+                            <option value="dosen" {{ old('role') == 'dosen' ? 'selected' : '' }}>
+                                Dosen
+                            </option>
 
-                @error('role')
-                    <p class="text-sm text-red-600 mt-1">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
+                            <option value="mahasiswa" {{ old('role') == 'mahasiswa' ? 'selected' : '' }}>
+                                Mahasiswa
+                            </option>
+                        </select>
 
-            {{-- Input password pengguna. --}}
-            <div class="mb-6">
-                <label for="password" class="block text-sm font-semibold text-slate-700 mb-2">
-                    Password
-                </label>
+                        @error('role')
+                            <p class="text-xs font-semibold text-[#991B1B] mt-1.5">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                    </div>
+                </div>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500"
-                    placeholder="Masukkan password"
-                >
+                {{-- Input password pengguna. --}}
+                <div>
+                    <label for="password" class="block text-xs font-bold uppercase tracking-wider text-[#555C68] mb-2">
+                        Password
+                    </label>
 
-                @error('password')
-                    <p class="text-sm text-red-600 mt-1">
-                        {{ $message }}
-                    </p>
-                @enderror
-            </div>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="w-full rounded-md border border-[#DCD8CD] bg-[#F7F6F2] focus:bg-white px-4 py-2.5 text-sm text-[#181A1F] focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F] focus:outline-none"
+                        placeholder="Masukkan password"
+                    >
 
-            {{-- Tombol aksi form. --}}
-            <div class="flex items-center gap-3">
+                    @error('password')
+                        <p class="text-xs font-semibold text-[#991B1B] mt-1.5">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
 
-                <a
-                    href="{{ route('pengguna.index') }}"
-                    class="inline-flex items-center px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
-                >
-                    Batal
-                </a>
+                {{-- Tombol aksi form. --}}
+                <div class="flex items-center gap-3 pt-4 border-t border-[#EFECE4]">
+                    <a
+                        href="{{ route('pengguna.index') }}"
+                        class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-md border border-[#DCD8CD] bg-white text-[#181A1F] font-semibold text-sm hover:bg-[#EFECE4] transition-colors"
+                    >
+                        Batal
+                    </a>
 
-                <button
-                    type="submit"
-                    class="inline-flex items-center px-4 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition"
-                >
-                    Simpan Pengguna
-                </button>
+                    <button
+                        type="submit"
+                        class="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-md bg-[#16324F] hover:bg-[#0E2338] text-white font-bold text-sm transition-colors"
+                    >
+                        Simpan Pengguna
+                    </button>
+                </div>
 
-            </div>
+            </form>
 
-        </form>
+        </div>
 
     </div>
 
