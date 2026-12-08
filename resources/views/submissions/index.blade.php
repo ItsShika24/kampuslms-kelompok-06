@@ -128,7 +128,7 @@
                                     <td class="px-6 py-4 text-xs text-[#555C68] font-medium whitespace-nowrap">
                                         <div class="flex items-center gap-1.5">
                                             <span class="material-symbols-outlined text-[15px] text-[#6B7280]" aria-hidden="true">schedule</span>
-                                            {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WIB
+                                            {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WITA
                                         </div>
                                     </td>
 

@@ -139,7 +139,7 @@
                                             </span>
                                         @endif
                                         <span class="text-xs text-[#6B7280] font-medium">
-                                            {{ $notification->created_at->diffForHumans() }}
+                                            {{ $notification->created_at->locale('id')->diffForHumans() }}
                                         </span>
                                     </div>
 

@@ -385,4 +385,84 @@ class NotificationAndQueueTest extends TestCase
             }
         }
     }
+
+    public function test_notifications_are_restricted_to_mahasiswa_and_use_indonesian_locale(): void
+    {
+        $mahasiswa = User::factory()->mahasiswa()->create();
+        $dosen = User::factory()->dosen()->create();
+        $admin = User::factory()->admin()->create();
+
+        NotificationModel::create([
+            'id' => (string) Str::uuid(),
+            'type' => NewAssignmentNotification::class,
+            'notifiable_type' => User::class,
+            'notifiable_id' => $mahasiswa->id,
+            'data' => [
+                'message' => 'Tugas baru tersedia untuk diuji.',
+                'url' => '/dashboard',
+            ],
+            'created_at' => now()->subMinutes(5),
+            'updated_at' => now()->subMinutes(5),
+        ]);
+
+        // Mahasiswa dapat mengakses halaman & bell notifikasi dengan timestamp bahasa Indonesia
+        $this->actingAs($mahasiswa)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('notif-bell-button')
+            ->assertSee('yang lalu');
+
+        $this->actingAs($mahasiswa)
+            ->get(route('notifications.index'))
+            ->assertOk()
+            ->assertSee('yang lalu')
+            ->assertDontSee('minutes ago');
+
+        // Dosen dan Admin tidak melihat bell notifikasi dan diblokir dari rute notifikasi web
+        foreach ([$dosen, $admin] as $nonStudent) {
+            $this->actingAs($nonStudent)
+                ->get(route('dashboard'))
+                ->assertOk()
+                ->assertDontSee('notif-bell-button');
+
+            $this->actingAs($nonStudent)
+                ->get(route('notifications.index'))
+                ->assertForbidden();
+
+            $this->actingAs($nonStudent)
+                ->get(route('notifications.unreadCount'))
+                ->assertForbidden();
+        }
+    }
+
+    public function test_ui_localization_timezone_wita_and_clean_login_tentang_pages(): void
+    {
+        $this->assertSame('Asia/Makassar', config('app.timezone'));
+        $this->assertSame('id', config('app.locale'));
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertDontSee('Portal Perkuliahan Daring')
+            ->assertDontSee('Layanan Akademik Mahasiswa & Dosen');
+
+        $this->get(route('tentang'))
+            ->assertOk()
+            ->assertSee('Raihandy Wijaya');
+
+        $dosen = User::factory()->dosen()->create();
+        User::factory()->mahasiswa()->create();
+        $course = Course::factory()->create(['lecturer_id' => $dosen->id]);
+        Assignment::factory()->create([
+            'course_id' => $course->id,
+            'created_by' => $dosen->id,
+            'due_at' => now()->addDays(2),
+        ]);
+
+        $this->actingAs($dosen)
+            ->get(route('dosen.courses.show', $course))
+            ->assertOk()
+            ->assertSee('WITA')
+            ->assertDontSee('WIB')
+            ->assertSee('Silakan pilih mahasiswa terlebih dahulu.');
+    }
 }

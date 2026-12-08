@@ -32,7 +32,7 @@
                 <div class="divide-y divide-[#E4E1D8]">
                     {{-- Member 1: Raihandy Wijaya --}}
                     <div class="p-6 flex items-start gap-4">
-                        <div class="w-10 h-10 rounded bg-[#16324F] text-white flex items-center justify-center font-editorial font-bold text-sm shrink-0">
+                        <div class="w-10 h-10 rounded bg-[#EFECE4] text-[#16324F] border border-[#DCD8CD] flex items-center justify-center font-editorial font-bold text-sm shrink-0">
                             RW
                         </div>
                         <div class="min-w-0">
@@ -40,7 +40,7 @@
                                 <h3 class="font-editorial text-lg font-bold text-[#181A1F]">Raihandy Wijaya</h3>
                                 <span class="font-mono text-xs text-[#555C68]">10241064</span>
                             </div>
-                            <p class="text-xs font-bold text-[#9A5B13] mt-0.5">Pengembangan Sistem &amp; Layanan API</p>
+                            <p class="text-xs font-bold text-[#16324F] mt-0.5">Pengembangan Sistem &amp; Layanan API</p>
                             <p class="text-xs text-[#555C68] mt-1.5 leading-relaxed">
                                 Menangani integrasi alur perkuliahan, layanan pertukaran data, dan pengujian kualitas portal.
                             </p>

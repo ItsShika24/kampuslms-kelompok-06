@@ -52,7 +52,7 @@ class AppServiceProvider extends ServiceProvider
             $unreadNotifCount = 0;
             $recentNotifications = collect();
 
-            if (auth()->check() && $headerUser) {
+            if (auth()->check() && $headerUser && $headerUser->role === 'mahasiswa') {
                 $unreadNotifCount = $headerUser->unreadNotifications()->count();
                 $recentNotifications = $headerUser->notifications()->latest()->take(5)->get();
             }
