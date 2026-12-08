@@ -56,22 +56,55 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            $table->dropIndex('idx_courses_status');
-        });
+        if (Schema::hasIndex('courses', 'idx_courses_status')) {
+            Schema::table('courses', function (Blueprint $table) {
+                $table->dropIndex('idx_courses_status');
+            });
+        }
 
-        Schema::table('assignments', function (Blueprint $table) {
-            $table->dropIndex('idx_assignments_status');
-            $table->dropIndex('idx_assignments_course_status');
-        });
+        foreach (['idx_assignments_status', 'idx_assignments_course_status'] as $index) {
+            if (Schema::hasIndex('assignments', $index)) {
+                Schema::table('assignments', function (Blueprint $table) use ($index) {
+                    $table->dropIndex($index);
+                });
+            }
+        }
 
-        Schema::table('submissions', function (Blueprint $table) {
-            $table->dropIndex('idx_submissions_user_id');
-            $table->dropIndex('idx_submissions_submitted_at');
-        });
+        $userForeignKey = collect(Schema::getForeignKeys('submissions'))
+            ->first(fn (array $foreignKey) => $foreignKey['columns'] === ['user_id']
+                && $foreignKey['foreign_table'] === 'users');
 
-        Schema::table('notifications', function (Blueprint $table) {
-            $table->dropIndex('idx_notifications_unread_polling');
-        });
+        if (Schema::hasIndex('submissions', 'idx_submissions_user_id')) {
+            if ($userForeignKey) {
+                Schema::table('submissions', function (Blueprint $table) use ($userForeignKey) {
+                    $table->dropForeign($userForeignKey['name']);
+                });
+            }
+
+            Schema::table('submissions', function (Blueprint $table) {
+                $table->dropIndex('idx_submissions_user_id');
+            });
+        }
+
+        if (! collect(Schema::getForeignKeys('submissions'))->contains(
+            fn (array $foreignKey) => $foreignKey['columns'] === ['user_id']
+                && $foreignKey['foreign_table'] === 'users'
+        )) {
+            Schema::table('submissions', function (Blueprint $table) {
+                $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
+            });
+        }
+
+        if (Schema::hasIndex('submissions', 'idx_submissions_submitted_at')) {
+            Schema::table('submissions', function (Blueprint $table) {
+                $table->dropIndex('idx_submissions_submitted_at');
+            });
+        }
+
+        if (Schema::hasIndex('notifications', 'idx_notifications_unread_polling')) {
+            Schema::table('notifications', function (Blueprint $table) {
+                $table->dropIndex('idx_notifications_unread_polling');
+            });
+        }
     }
 };
