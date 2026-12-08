@@ -87,7 +87,6 @@
                                        focus:outline-none focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F]">
                             <option value="draft"     {{ old('status', $assignment->status) === 'draft'     ? 'selected' : '' }}>Draft</option>
                             <option value="active"    {{ old('status', $assignment->status) === 'active'    ? 'selected' : '' }}>Aktif</option>
-                            <option value="published" {{ old('status', $assignment->status) === 'published' ? 'selected' : '' }}>Dipublikasikan</option>
                             <option value="closed"    {{ old('status', $assignment->status) === 'closed'    ? 'selected' : '' }}>Ditutup</option>
                         </select>
                         @error('status')
