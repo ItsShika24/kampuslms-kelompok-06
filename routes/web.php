@@ -72,11 +72,13 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin,dosen')
         ->name('submissions.grade');
 
-    // ==================== NOTIFIKASI (MODUL MINGGU 10) ====================
-    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
-    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])->name('notifications.unreadCount');
-    Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
-    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
+    // ==================== NOTIFIKASI (KHUSUS MAHASISWA — MODUL MINGGU 10) ====================
+    Route::middleware('role:mahasiswa')->group(function () {
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])->name('notifications.unreadCount');
+        Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
+        Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
+    });
 
     // ----------------------------------------------------------------------
     // GRUP 1: ADMINISTRATOR (prefix: /admin, name: admin., middleware: role:admin)

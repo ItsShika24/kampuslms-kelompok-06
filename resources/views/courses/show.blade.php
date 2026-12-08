@@ -324,7 +324,7 @@
 
                                             <p class="text-xs text-[#555C68] mt-1 flex items-center gap-1.5 flex-wrap">
                                                 <span class="material-symbols-outlined text-[15px] text-[#6B7280]" aria-hidden="true">schedule</span>
-                                                <span>Tenggat: <strong class="text-[#181A1F]">{{ $assignment->due_at->translatedFormat('d M Y, H:i') }} WIB</strong></span>
+                                                <span>Tenggat: <strong class="text-[#181A1F]">{{ $assignment->due_at->translatedFormat('d M Y, H:i') }} WITA</strong></span>
                                                 @if ($assignment->allow_late)
                                                     <span class="ml-1 text-[#9A5B13] font-semibold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">(Toleransi Keterlambatan)</span>
                                                 @endif
@@ -425,6 +425,8 @@
                                     <div class="flex-1">
                                         <label for="enroll_user_id" class="sr-only">Pilih Mahasiswa</label>
                                         <select name="user_id" id="enroll_user_id" required
+                                                oninvalid="this.setCustomValidity('Silakan pilih mahasiswa terlebih dahulu.')"
+                                                oninput="this.setCustomValidity('')"
                                                 class="w-full rounded-md border border-[#DCD8CD] bg-[#F7F6F2] focus:bg-white text-sm text-[#181A1F] focus:border-[#16324F] focus:ring-1 focus:ring-[#16324F] focus:outline-none py-2.5 px-3">
                                             <option value="">-- Pilih Mahasiswa untuk Didaftarkan --</option>
                                             @foreach ($availableStudents as $mhs)

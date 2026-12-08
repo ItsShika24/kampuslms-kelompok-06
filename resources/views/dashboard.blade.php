@@ -293,7 +293,7 @@
                                         <p class="text-xs text-[#555C68]">{{ $sub->assignment->course->name ?? '-' }}</p>
                                     </td>
                                     <td class="px-6 py-3.5 text-xs text-[#555C68] font-medium tabular-nums">
-                                        {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WIB
+                                        {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WITA
                                     </td>
                                     <td class="px-6 py-3.5 text-center">
                                         @if ($sub->grade)
@@ -437,7 +437,7 @@
                                         <p class="text-xs text-[#555C68]">{{ $sub->assignment->course->name ?? '-' }}</p>
                                     </td>
                                     <td class="px-6 py-3.5 text-xs text-[#555C68] font-medium tabular-nums">
-                                        {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WIB
+                                        {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WITA
                                     </td>
                                     <td class="px-6 py-3.5 text-center">
                                         @if ($sub->grade)
@@ -573,7 +573,7 @@
                                         <p class="text-xs text-[#555C68] font-medium">{{ $sub->assignment->course->name ?? '-' }} ({{ $sub->assignment->course->code ?? '-' }})</p>
                                     </td>
                                     <td class="px-6 py-3.5 text-xs text-[#555C68] font-medium tabular-nums">
-                                        {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WIB
+                                        {{ $sub->submitted_at ? $sub->submitted_at->translatedFormat('d M Y, H:i') : '-' }} WITA
                                     </td>
                                     <td class="px-6 py-3.5 text-center">
                                         @if ($sub->is_late)

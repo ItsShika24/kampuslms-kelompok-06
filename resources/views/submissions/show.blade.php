@@ -98,11 +98,11 @@
                         Waktu Pengiriman
                     </span>
                     <p class="font-bold text-[#181A1F] mt-1 text-sm">
-                        {{ $submission->submitted_at?->translatedFormat('d F Y, H:i') ?? '-' }} WIB
+                        {{ $submission->submitted_at?->translatedFormat('d F Y, H:i') ?? '-' }} WITA
                     </p>
                     <p class="text-xs text-[#555C68] mt-0.5">
                         Tenggat Tugas:
-                        <strong class="text-[#181A1F]">{{ $submission->assignment->due_at?->translatedFormat('d F Y, H:i') ?? '-' }} WIB</strong>
+                        <strong class="text-[#181A1F]">{{ $submission->assignment->due_at?->translatedFormat('d F Y, H:i') ?? '-' }} WITA</strong>
                     </p>
                 </div>
             </div>

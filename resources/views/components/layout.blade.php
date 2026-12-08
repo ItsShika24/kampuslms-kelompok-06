@@ -94,13 +94,15 @@
                                 Rekap Nilai
                             </a>
 
-                            <a href="{{ route('notifications.index') }}"
-                               class="px-3 py-2 text-xs rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]
-                                      {{ request()->routeIs('notifications.*')
-                                          ? 'bg-[#EFECE4] text-[#16324F] font-bold'
-                                          : 'text-[#4B5563] hover:text-[#181A1F] hover:bg-[#F7F6F2] font-semibold' }}">
-                                Notifikasi
-                            </a>
+                            @if ($headerUser && $demoRole === 'mahasiswa')
+                                <a href="{{ route('notifications.index') }}"
+                                   class="px-3 py-2 text-xs rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16324F]
+                                          {{ request()->routeIs('notifications.*')
+                                              ? 'bg-[#EFECE4] text-[#16324F] font-bold'
+                                              : 'text-[#4B5563] hover:text-[#181A1F] hover:bg-[#F7F6F2] font-semibold' }}">
+                                    Notifikasi
+                                </a>
+                            @endif
 
                             @if ($headerUser && $demoRole === 'admin')
                                 <a href="{{ route('pengguna.index') }}"
@@ -127,8 +129,9 @@
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
 
                     @auth
-                        {{-- Dropdown Lonceng Notifikasi --}}
-                        <div class="relative shrink-0" id="notif-dropdown-wrapper">
+                        @if ($headerUser && $demoRole === 'mahasiswa')
+                            {{-- Dropdown Lonceng Notifikasi (Khusus Mahasiswa) --}}
+                            <div class="relative shrink-0" id="notif-dropdown-wrapper">
                             <button
                                 type="button"
                                 id="notif-bell-button"
@@ -211,7 +214,7 @@
                                                     {{ $notifData['message'] ?? 'Ada pemberitahuan terbaru.' }}
                                                 </p>
                                                 <span class="text-[10px] text-[#7A818E] mt-1 block">
-                                                    {{ $notif->created_at->diffForHumans() }}
+                                                    {{ $notif->created_at->locale('id')->diffForHumans() }}
                                                 </span>
                                             </div>
 
@@ -250,6 +253,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
 
                         {{-- Identitas Pengguna (Tablet/Desktop) --}}
                         <div class="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#E4E1D8]">
@@ -340,14 +344,16 @@
                         <span>Rekap Nilai</span>
                     </a>
 
-                    <a href="{{ route('notifications.index') }}"
-                       class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-md text-sm font-semibold transition-colors
-                              {{ request()->routeIs('notifications.*')
-                                  ? 'bg-[#EFECE4] text-[#16324F] border-l-[3px] border-[#16324F]'
-                                  : 'text-[#3A404A] hover:bg-[#F7F6F2]' }}">
-                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
-                        <span>Notifikasi</span>
-                    </a>
+                    @if ($headerUser && $demoRole === 'mahasiswa')
+                        <a href="{{ route('notifications.index') }}"
+                           class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-md text-sm font-semibold transition-colors
+                                  {{ request()->routeIs('notifications.*')
+                                      ? 'bg-[#EFECE4] text-[#16324F] border-l-[3px] border-[#16324F]'
+                                      : 'text-[#3A404A] hover:bg-[#F7F6F2]' }}">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                            <span>Notifikasi</span>
+                        </a>
+                    @endif
                 @endauth
 
                 @if ($demoRole === 'admin')
@@ -453,7 +459,8 @@
             });
         }
 
-        // Toggle Dropdown Lonceng Notifikasi
+        @if ($headerUser && $demoRole === 'mahasiswa')
+        // Toggle Dropdown Lonceng Notifikasi (Khusus Mahasiswa)
         const bellBtn = document.getElementById('notif-bell-button');
         const notifMenu = document.getElementById('notif-dropdown-menu');
 
@@ -471,16 +478,19 @@
                 }
             });
         }
+        @endif
 
         // Dukungan Keyboard Escape untuk menutup panel aktif
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape') return;
 
+            @if ($headerUser && $demoRole === 'mahasiswa')
             if (notifMenu && !notifMenu.classList.contains('hidden')) {
                 notifMenu.classList.add('hidden');
                 bellBtn?.setAttribute('aria-expanded', 'false');
                 bellBtn?.focus();
             }
+            @endif
 
             if (mobileNav && !mobileNav.classList.contains('hidden')) {
                 mobileNav.classList.add('hidden');
@@ -489,8 +499,8 @@
             }
         });
 
-        @auth
-        // Realtime Auto-Polling Notifikasi setiap 30 detik
+        @if ($headerUser && $demoRole === 'mahasiswa')
+        // Realtime Auto-Polling Notifikasi setiap 30 detik (Khusus Mahasiswa)
         setInterval(function () {
             fetch('{{ route('notifications.unreadCount') }}')
                 .then(response => response.json())
@@ -515,7 +525,7 @@
                 })
                 .catch(err => console.debug('Polling notifikasi error:', err));
         }, 30000);
-        @endauth
+        @endif
     </script>
 
 </body>

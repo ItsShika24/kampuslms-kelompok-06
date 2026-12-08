@@ -21,7 +21,7 @@
 </head>
 <body class="min-h-screen bg-[#F7F6F2] text-[#181A1F] antialiased flex flex-col justify-center items-center py-8 px-4 selection:bg-[#16324F] selection:text-white overflow-x-clip">
 
-    <div class="w-full max-w-4xl mx-auto space-y-6" x-data="{
+    <div class="w-full max-w-lg mx-auto space-y-6" x-data="{
         showPassword: false,
         fillAccount(email, pass) {
             document.getElementById('email').value = email;
@@ -29,34 +29,8 @@
         }
     }">
 
-        {{-- Framed Institutional Two-Column Sign-In Sheet --}}
-        <div class="bg-white border border-[#DCD8CD] rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12">
-
-            {{-- Panel Kiri: Identitas Portal --}}
-            <div class="md:col-span-5 bg-[#16324F] text-white p-8 flex flex-col justify-between space-y-8">
-                <div class="space-y-4">
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">
-                        <span class="w-9 h-9 rounded bg-white text-[#16324F] flex items-center justify-center font-editorial font-bold text-lg">E</span>
-                        <span class="font-editorial text-xl font-bold tracking-tight">EduKampus</span>
-                    </a>
-
-                    <h1 class="font-editorial text-3xl font-bold leading-tight text-white pt-2">
-                        Portal Perkuliahan Daring
-                    </h1>
-
-                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                        Masuk untuk mengakses materi kuliah, mengumpulkan tugas, membaca pengumuman kelas, dan melihat rekap nilai Anda.
-                    </p>
-                </div>
-
-                <div class="border-t border-white/15 pt-5 text-xs text-slate-300 space-y-1.5">
-                    <p class="font-bold text-white">Semester Ganjil 2026/2027</p>
-                    <p>Layanan Akademik Mahasiswa &amp; Dosen</p>
-                </div>
-            </div>
-
-            {{-- Panel Kanan: Formulir Autentikasi --}}
-            <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center">
+        {{-- Framed Institutional Single-Column Sign-In Sheet --}}
+        <div class="bg-white border-2 border-[#16324F] rounded-lg overflow-hidden p-6 sm:p-9">
 
                 <div class="mb-6">
                     <h2 class="font-editorial text-2xl font-bold text-[#181A1F]">Masuk ke Akun Anda</h2>
@@ -193,7 +167,6 @@
                     </div>
                 </div>
 
-            </div>
         </div>
 
         {{-- Footer --}}

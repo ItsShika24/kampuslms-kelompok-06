@@ -70,7 +70,7 @@
                                             Anda telah mengumpulkan tugas ini
                                         </p>
                                         <p class="text-xs text-emerald-800 mt-0.5">
-                                            Dikirim pada {{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }} WIB
+                                            Dikirim pada {{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }} WITA
                                         </p>
                                     </div>
                                 </div>
@@ -126,7 +126,7 @@
                                 {{ $assignment->due_at?->translatedFormat('d M Y') ?? '-' }}
                             </p>
                             <p class="text-[11px] text-[#555C68] mt-0.5 tabular-nums">
-                                Pukul {{ $assignment->due_at?->format('H:i') ?? '-' }} WIB
+                                Pukul {{ $assignment->due_at?->format('H:i') ?? '-' }} WITA
                             </p>
                         </div>
 
@@ -180,7 +180,7 @@
                                 <div>
                                     <span class="text-[#6B7280] uppercase tracking-wider font-bold">Waktu Dikirim</span>
                                     <p class="text-[#181A1F] font-medium mt-0.5">
-                                        {{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }} WIB
+                                        {{ $submission->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }} WITA
                                     </p>
                                 </div>
 
@@ -396,7 +396,7 @@
                                             </p>
                                         </td>
                                         <td class="px-6 py-4 text-xs text-[#555C68] font-medium whitespace-nowrap">
-                                            {{ $sub->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }} WIB
+                                            {{ $sub->submitted_at?->translatedFormat('d M Y, H:i') ?? '-' }} WITA
                                         </td>
                                         <td class="px-6 py-4 text-center whitespace-nowrap">
                                             @if ($sub->is_late)
